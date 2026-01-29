@@ -1,0 +1,63 @@
+#LB in gcp -- acces nginx service using LB
+first need to deploy VM ang nginx running on port 80
+
+first resource 
+#instance group   #EC2 targets
+resource "google_compute_instance_group" "nginx-svc" {
+ it is dependes on VM backend service EX: nginx
+
+# 3. Backend Service        #Target Group
+resource "google_compute_backend_service" "default" {
+  it is dependes on instance group
+
+# 4. URL Map (The Load Balancer itself) #Listener rules
+resource "google_compute_url_map" "default" {
+    depends on google_compute_backend_service.default.id
+
+# 5. Target HTTP Proxy  #Listener
+resource "google_compute_target_http_proxy" "default" {
+  name    = "nginx-proxy"
+#depends on
+  url_map = google_compute_url_map.default.id
+}
+
+# 6. Global Forwarding Rule (Entry point/IP)  #Load Balancer
+resource "google_compute_global_forwarding_rule" "default" {
+    depends on 
+    target     = google_compute_target_http_proxy.default.id
+
+
+final
+# 2. Global Health Check
+resource "google_compute_health_check" "default" {
+  name = "nginx-health-check"
+  http_health_check {
+    port = 80
+  }
+}
+
+
+AWS	                GCP
+Load Balancer	    Forwarding Rule
+Listener	        Target HTTP(S) Proxy
+Listener rules	    URL Map
+Target Group	    Backend Service
+EC2 targets	        Instance Group
+Pod targets	NEG     (Network Endpoint Group)
+Health Check	    Health Check (same concept)
+ACM	                Google-managed SSL cert
+
+###########
+Client
+  ↓
+Global IP (Forwarding Rule :80)
+  ↓
+Target HTTP Proxy
+  ↓
+URL Map (rules)
+  ↓
+Backend Service
+  ↓
+Instance Group / NEG
+  ↓
+nginx VM

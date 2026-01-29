@@ -1,0 +1,8 @@
+project_id    = "my-levelup-project-485503"
+region        = "us-central1"
+zone          = "us-central1-a"
+vpc_name      = "my-test-vpc"
+subnet_name   = "my-test-subnet"
+subnet_ip     = "10.0.1.0/24"
+instance_type = "e2-small"
+vm_name       = "public-vm-1"
