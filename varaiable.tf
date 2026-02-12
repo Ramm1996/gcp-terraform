@@ -3,12 +3,12 @@ variable "vpc_name" {
   type        = string
 }
 
-variable "subnet_name" {
+variable "app_subnet_name" {
   description = "The name of the subnet"
   type        = string
 }
 
-variable "subnet_ip" {
+variable "app_subnet_cidr" {
   description = "The IP range for the subnet"
   type        = string
 }
@@ -38,3 +38,22 @@ variable "vm_name" {
   type        = string
 }
 
+
+variable "gke_subnet_name" {}
+variable "gke_node_cidr" {}
+variable "gke_pods_cidr" {}
+variable "gke_services_cidr" {}
+
+variable "gke_cluster_name" {}
+
+# variable "gke_instance_groups" {
+#   description = "List of GKE instance group manager URLs for load balancer backends"
+#   type        = list(string)
+#   default     = []
+# }
+
+variable "certificate_domains" {
+  description = "List of domains for the SSL certificate"
+  type        = list(string)
+  default     = ["example.com"]
+}

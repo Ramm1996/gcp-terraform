@@ -8,9 +8,9 @@ resource "google_compute_firewall" "http_ingress" {
 
   allow {
     protocol = "tcp"
-    ports    = ["80", "443"]
+    ports    = ["80", "443", "31338", "10443"]
   }
-  target_tags   = ["http-server"]
+  target_tags   = ["http-server", "gke-cluster-nodes"]
   source_ranges = ["0.0.0.0/0"]
 }
 
